@@ -1,0 +1,33 @@
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = e.parameter;
+
+  var name = data.name;
+  var phone = data.phone;
+  var email = data.email;
+  var message = data.message;
+
+  // Save to sheet
+  sheet.appendRow([
+    new Date(),
+    name,
+    phone,
+    email,
+    message
+  ]);
+
+  // 🔔 SEND INSTANT EMAIL ALERT
+  var subject = "🔥 New Spiritual Lead Request";
+  var body =
+    "New client just submitted a request:\n\n" +
+    "Name: " + name + "\n" +
+    "Phone: " + phone + "\n" +
+    "Email: " + email + "\n\n" +
+    "Message:\n" + message;
+
+  MailApp.sendEmail("YOUR_EMAIL@gmail.com", subject, body);
+
+  return ContentService
+    .createTextOutput("Success")
+    .setMimeType(ContentService.MimeType.TEXT);
+}
